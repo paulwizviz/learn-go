@@ -1,4 +1,2 @@
-github.com/paulwizviz/learn-go v0.0.0-20250922191459-42db0725eb2a h1:1GDgB0lr9LKJ/+qOkBGN7xbMj/7BXIT6/UZFUNBaW2M=
-github.com/paulwizviz/learn-go v0.0.0-20250922191459-42db0725eb2a/go.mod h1:2fbitXOa7/fZGN7k5fjVe1bvXItT4zLGfyrNn0TtB3A=
-golang.org/x/exp v0.0.0-20250911091902-df9299821621 h1:2id6c1/gto0kaHYyrixvknJ8tUK/Qs5IsmBtrc+FtgU=
-golang.org/x/exp v0.0.0-20250911091902-df9299821621/go.mod h1:TwQYMMnGpvZyc+JpB/UAuTNIsVJifOlSkrZkhcvpVUk=
+golang.org/x/exp v0.0.0-20261201173642-769317750722 h1:VosQxzHsylmMUdAOvSmy86vLnKp0f828pM1YXo1mpy4=
+golang.org/x/exp v0.0.0-20261201173642-769317750722/go.mod h1:VuBSChp6hKKsNlZeim+zdYf6WqX/LiHrHn6IRHeBvM4=

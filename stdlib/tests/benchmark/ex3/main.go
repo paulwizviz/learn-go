@@ -4,7 +4,7 @@ import (
 	"log"
 	"testing"
 
-	"github.com/paulwizviz/learn-go/tests/benchmark/ex3/fib"
+	"learn-go/stdlib/tests/benchmark/ex3/fib"
 )
 
 func BenchmarkFibRec(b *testing.B) {

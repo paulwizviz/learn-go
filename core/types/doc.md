@@ -1,6 +1,6 @@
 # Basic Types
 
-In this section of our journal, we turn our focus to the fundamentals: Go's basic types. The following notes and examples are our observations on how these types behave. All our examples have been validated against the Go version specified in [go.mod](./go.mod).
+This section covers the fundamentals of Go's basic types, detailing how each type behaves through notes and examples. All examples have been validated against the Go version specified in [go.mod](./go.mod).
 
 * [Array](#array)
 * [Bitwise Operators](#bitwise-operators)
@@ -17,17 +17,15 @@ In this section of our journal, we turn our focus to the fundamentals: Go's basi
 
 ## Array
 
-For the **array**, our initial observation was that it's a fixed-size container. It appeared that every element must be of the same single type, and we concluded this fixed nature is its key characteristic. Our findings are documented in the [working example](./array_test.go).
+An **array** is a fixed-size container in which every element must share the same single type. Its fixed length is its defining characteristic. Examples are documented in the [working example](./array_test.go).
 
 ## Binary
 
-For **binary** numbers, we observed that Go allows for a base-2 representation of integers. It appeared that to define an integer using only ones and zeros, we had to use the `0b` or `0B` prefix. We concluded that this prefix signals the compiler to interpret the number as binary. Our findings on this are in the [working examples](./binary_test.go).
+Go supports a base-2 representation for integers. To define a **binary** integer using only ones and zeros, the literal requires a `0b` or `0B` prefix, which signals the compiler to interpret the number as binary. Further details are available in the [working examples](./binary_test.go).
 
 ## Bitwise Operators
 
-For **bitwise operations**, our exploration led us to situations requiring work at a lower level. We found that to manipulate the individual bits of an integer, Go provides a specific set of operators.
-
-Our notes identify the following operators:
+For low-level **bitwise operations** that manipulate the individual bits of an integer, Go provides the following set of operators:
 
 * AND `&`
 * OR `|`
@@ -36,42 +34,40 @@ Our notes identify the following operators:
 * Left shift `<<`
 * Right shift `>>`
 
-Our findings are documented in the [working examples](./bitops_test.go). We also concluded that the [Bitwise operators cheat sheet](https://yourbasic.org/golang/bitwise-operator-cheat-sheet/) was a useful external resource for further reading.
+Usage is documented in the [working examples](./bitops_test.go). The [Bitwise operators cheat sheet](https://yourbasic.org/golang/bitwise-operator-cheat-sheet/) also serves as a useful external resource for further reading.
 
 ## Byte
 
-For the `byte` keyword our initial thought was that it might be a distinct type, but it appears to be a simple alias type for `uint8`. We concluded it's used to represent an 8-bit unsigned integer, which seems perfect for raw binary data. Our observations are in the [working example](./byte_test.go).
+Rather than being a distinct type, `byte` is an alias for `uint8`. It represents an 8-bit unsigned integer and is well suited for handling raw binary data. Usage is demonstrated in the [working example](./byte_test.go).
 
 ## Float
 
-For **floating-point** numbers, our observations focused on values that are not whole. We found that Go appears to provide two main types, `float32` and `float64`. We concluded that `float64` is the default, as it's the most commonly used unless memory conservation is a specific goal. Our investigation of float literals showed they are straightforward, supporting decimal points and `e` or `E` for exponent notation. Our findings are documented in the [working example](./float_test.go).
+For **floating-point** numbers (non-integer values), Go provides two main types: `float32` and `float64`. `float64` is the default and most commonly used type unless memory conservation is a specific requirement. Float literals support decimal points as well as `e` or `E` for exponent notation. Examples are documented in the [working example](./float_test.go).
 
 ## Function
 
-Our investigation then led us to the **function** type. We observed that functions in Go are first-class citizens, which means they can be treated like any other value—assigned to variables, passed as arguments to other functions, or even returned from them. We concluded that this flexibility is a cornerstone of Go's design, enabling powerful patterns like higher-order functions.
+Functions in Go are first-class citizens, meaning they can be treated like any other value—assigned to variables, passed as arguments to other functions, or returned from them. This flexibility is a cornerstone of Go's design, enabling patterns such as higher-order functions.
 
-Our findings are documented in the [working example](./funcs_test.go).
+Examples are documented in the [working example](./funcs_test.go).
 
 ## Integer
 
-For **integers**, our initial observation was that they represent whole numbers, with a literal being a simple sequence of digits like `123`.
+**Integers** represent whole numbers, with literals written as a sequence of digits such as `123`.
 
-Our investigation then focused on the variety of integer types. We found that Go appears to offer a high degree of control over an integer's size and range, providing types for 8, 16, 32, and 64-bit values. We concluded that each size comes in two distinct flavors: `signed` for numbers that can be positive or negative, and `unsigned` for numbers that are strictly non-negative.
-
-Our findings on this breakdown are as follows:
+Go offers precise control over an integer's size and range, providing types for 8, 16, 32, and 64-bit values. Each size comes in two distinct flavours: `signed` for numbers that can be positive or negative, and `unsigned` for numbers that are strictly non-negative:
 
 * **8-bit:**  `int8` or `uint8`
 * **16-bit:** `int16` or `uint16`
 * **32-bit:** `int32` or `uint32`
 * **64-bit:** `int64` or `uint64`
 
-These observations are documented in our [working examples](./integer_test.go).
+Examples are provided in the [working examples](./integer_test.go).
 
 ## Map
 
-Our investigation into the **map** type revealed it to be a versatile tool for managing key-value data. We observed that it is an unordered collection where each element is accessed via a unique key. It appeared that the keys all belong to one type, while the elements (or values) belong to another. We also noted that an uninitialised map holds a `nil` value, making it essential to initialise it before use. Our findings are documented in the [working example](./maps_test.go).
+The **map** type is a versatile structure for managing key-value data. It is an unordered collection in which each element is accessed via a unique key. The keys belong to one type, while the elements (or values) belong to another. An uninitialised map holds a `nil` value, making it essential to initialise it before use. Examples are provided in the [working examples](./maps_test.go).
 
-We also found these external resources to be insightful:
+Further resources:
 
 * [Inspecting the map header in Golang](https://www.youtube.com/watch?v=fe_omYMdnKY)
 * [Internals of Maps in Golang](https://www.youtube.com/watch?v=ACQs6mdylxo)
@@ -79,21 +75,21 @@ We also found these external resources to be insightful:
 
 ## Octal
 
-For **octal** numbers, our investigation found that Go supports a base-8 representation. It appears that an octal literal can be prefixed with `0o` or `0O`. We also observed a legacy prefix, a single `0`, which can be a source of confusion. We concluded that while it's a supported feature, its use seems less common in modern Go code compared to hexadecimal or binary representations. Our findings are documented in the [working examples](./octal_test.go).
+**Octal** numbers use a base-8 representation. An octal literal can be prefixed with `0o` or `0O`. A legacy prefix is a single `0`, which can be a source of confusion. Although supported, octal literals are less common in modern Go code than hexadecimal or binary representations. Examples are provided in the [working examples](./octal_test.go).
 
 ## Hexadecimal
 
-For **hexadecimal** numbers, our investigation found that Go supports a base-16 representation for both integers and floats. This representation struck us as particularly useful when working with bitmasks or other low-level data, where base-16 is more common.
+**Hexadecimal** numbers provide a base-16 representation for both integers and floats. This representation is particularly useful when working with bitmasks or other low-level data, where base-16 is standard.
 
-Our findings for both forms are documented in the [working examples](./hex_test.go).
+Both forms are documented in the [working examples](./hex_test.go).
 
 ### Hexadecimal Integers
 
-Our observation for integers was that the literal format is straightforward, requiring a `0x` or `0X` prefix followed by hexadecimal digits (`0-9`, `a-f`).
+For integers, the literal format requires a `0x` or `0X` prefix followed by hexadecimal digits (`0-9`, `a-f`).
 
 ### Hexadecimal Floats
 
-For floats, we found the structure to be more detailed, adhering to the IEEE 754-2008 standard. Our conclusion was that a literal requires three parts:
+For floats, the structure adheres to the IEEE 754-2008 standard. A literal requires three parts:
 
 1. A `0x` or `0X` prefix.
 2. A mantissa (the number's significant digits).
@@ -101,11 +97,11 @@ For floats, we found the structure to be more detailed, adhering to the IEEE 754
 
 ## Rune
 
-The concept of a `rune` was an interesting discovery. It appears to be Go's way of handling a single character or, more precisely, a Unicode code point. We found that the `rune` type is just an alias for `int32`. A rune literal is usually written in single quotes, like `'x'`. We've collected our notes on the various ways to express them, including special characters, in our [working example](./rune_test.go).
+A `rune` represents a single character or, more precisely, a Unicode code point. The `rune` type is an alias for `int32`. A rune literal is written in single quotes, such as `'x'`. Various ways of expressing runes, including special characters, are shown in the [working example](./rune_test.go).
 
 ## Slice
 
-`Slice` was one of the most interesting types we investigated. Our initial observation is that it's a more flexible version of an array. The documentation describes it as a "descriptor for a contiguous segment of an underlying array," which suggests it's a lightweight structure that points to a piece of an array. This seems to be a core, powerful concept in Go. Our initial findings are in the [working example](./slice_test.go).
+A `slice` is a more flexible counterpart to an array. The official Go documentation describes it as a "descriptor for a contiguous segment of an underlying array", making it a lightweight structure that references a portion of an underlying array. Examples are provided in the [working example](./slice_test.go).
 
 * References
   * [Go Class: 10 Slices in details](https://www.youtube.com/watch?v=pHl9r3B2DFI)
@@ -113,7 +109,7 @@ The concept of a `rune` was an interesting discovery. It appears to be Go's way 
 
 ## String
 
-Finally, we looked at strings. The most important thing we observed is that in Go, a string seems to be an immutable slice of bytes. This implies that they are read-only and that when we see string indexing, we are accessing individual bytes, not characters. We found two ways to write them: interpreted (double quotes) and raw (backticks). Our notes on this are in the [working example](./string_test.go).
+In Go, a `string` is an immutable slice of bytes. Strings are read-only, and indexing a string accesses individual bytes rather than characters. String literals can be written in two forms: interpreted (double quotes) and raw (backticks). Examples are documented in the [working example](./string_test.go).
 
 * References
   * [Strings, Bytes and Runes | Golang | intermediate level](https://www.youtube.com/watch?v=fVbI_3v0Zys&list=PLSozy2hb5kKPpIJnpZ2sSMfjVjP0tyJYG&index=2)
