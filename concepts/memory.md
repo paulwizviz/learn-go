@@ -230,6 +230,10 @@ Never guess where memory is being spent—Go includes built-in tooling to verify
 - **Inspect escape analysis:** Run `go build -gcflags="-m"` (or `-m=2` for detailed reasons) to verify whether variables stay on the stack.
 - **Profile heap usage:** Use `runtime/pprof` or `net/http/pprof` (`go tool pprof`) to inspect `alloc_space`, `alloc_objects`, and `inuse_space` under realistic workloads.
 
+## Working Examples
+
+Refer to these [working examples](../core/memory/doc.md) demonstrating the techniques as discussed here.
+
 ## References
 
 - [Understanding Allocations: the Stack and the Heap - GopherCon SG 2019](https://www.youtube.com/watch?v=ZMZpH4yT7M0)
