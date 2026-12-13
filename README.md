@@ -8,14 +8,14 @@ Please think of these as my shared field notes, not as definitive statements on 
 
 ## Topics
 
-- Core Concepts
+- **Core Concepts**
   - [Basic Types](./core/types/doc.md)
   - [Custom Types](./core/customs/doc.md)
   - [Concurrency](./core/concurrency/doc.md)
   - [Error Handling](./core/error/doc.md)
-  - [Memory Management](./concepts/memory.md)
+  - [Memory Management](./core/memory/doc.md)
 
-- Standard Library
+- **Standard Library**
   - [Context](./stdlib/context/doc.md)
   - [Date & Time](./stdlib/date/doc.md)
   - [Embedding](./stdlib/embed/doc.md)
@@ -29,9 +29,10 @@ Please think of these as my shared field notes, not as definitive statements on 
   - [Template](./stdlib/templates/doc.md)
   - [Testing](./stdlib/tests/doc.md)
 
-- Patterns & Practices
-  - [Project Layout](./concepts/layout.md)
-  - [Idiomatic Go](./concepts/idiomatic.md)
+- **Patterns**
+  - [Idiomatic](./patterns/idiomatic.md)
+  - [Layout](./patterns/layout.md)
+  - [Zero Values](./patterns/zero.md)
 
 ## References
 

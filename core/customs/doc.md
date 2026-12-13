@@ -2,8 +2,8 @@
 
 Having explored Go's basic types, our journey now takes us into the realm of creating our own: **custom types**. In this part of our journal, we document our experiences with `interfaces` and `structs`, which we found to be the fundamental building blocks for structuring complex programs in Go. All our examples have been validated against the Go version specified in [go.mod](./go.mod).
 
-* [Interface](#interface)
-* [Struct](#struct)
+- [Interface](#interface)
+- [Struct](#struct)
 
 ## Generics
 
@@ -12,6 +12,8 @@ As our journey into Go's type system deepened, we encountered a feature that pro
 ## Interface
 
 Our first exploration into custom types was the **interface**. We came to understand it not as a type that holds data, but as one that defines behaviour. It appeared to be a contract, specifying a set of method signatures. Our key observation was that any type that implements these methods automatically and implicitly *satisfies* the interface, a concept that struck us as both powerful and elegant.
+
+Idiomatic Go favours composition over inheritance and keeps interfaces small—often consisting of just one or two methods. As Rob Pike's Go proverb notes, *"The bigger the interface, the weaker the abstraction."*
 
 ### Single-Method Interfaces
 
@@ -26,6 +28,41 @@ type Stringer interface {
 ```
 
 We realised that by implementing just one method, a type could participate in a wide range of standard library functionalities.
+
+### Interface Design Guidelines
+
+- **Implicit satisfaction:** A type does not declare that it implements an interface with an `implements` keyword. If a concrete type defines the required methods, it satisfies the interface automatically—decoupling the definition of a behaviour from its implementation.
+- **Accept interfaces, return structs:** Define small interfaces on the *consumer* side (the package calling the behaviour) rather than the *producer* side. Functions should accept interfaces to stay flexible for testing and future implementations, while constructors should return concrete structs so callers have full access to the type's capabilities.
+- **Follow `-er` naming conventions:** Single-method interfaces are conventionally named by appending `-er` to the method name—such as `Reader`, `Writer`, `Formatter`, or `Notifier`.
+- **Avoid the empty interface (`any` / `interface{}`):** Because `any` expresses no behaviour, using it bypasses compile-time type safety and forces runtime type assertions. Prefer concrete types, small behavioural interfaces, or type parameters (generics) when writing reusable logic.
+
+**Example: Consumer-Defined Interfaces**
+
+```go
+package billing
+
+import "fmt"
+
+// Notifier is a small, single-method interface defined by the consumer (billing).
+type Notifier interface {
+ Notify(recipient, message string) error
+}
+
+type Service struct {
+ notifier Notifier // Accepts any implementation that satisfies Notifier
+}
+
+// NewService accepts an interface (flexible) and returns a concrete struct.
+func NewService(n Notifier) *Service {
+ return &Service{notifier: n}
+}
+
+func (s *Service) Charge(userEmail string, amount float64) error {
+ // ... process payment ...
+ msg := fmt.Sprintf("Charged £%.2f", amount)
+ return s.notifier.Notify(userEmail, msg)
+}
+```
 
 ### Implementing Interfaces
 
@@ -69,6 +106,6 @@ Our complete findings on methods, including composition, are documented in these
 
 During our exploration, we found the following external resources particularly insightful:
 
-* [Go Class: 19 Composition](https://www.youtube.com/watch?v=0X6AcnwocbM)
-* [Methods in Golang | Intermediate level](https://www.youtube.com/watch?v=bAWI0NVZlkc)
-* [What Makes Golang Go: The Power of Go Interfaces — Ricardo Gerardi](https://www.youtube.com/watch?v=TRoRluGIixs)
+- [Go Class: 19 Composition](https://www.youtube.com/watch?v=0X6AcnwocbM)
+- [Methods in Golang | Intermediate level](https://www.youtube.com/watch?v=bAWI0NVZlkc)
+- [What Makes Golang Go: The Power of Go Interfaces — Ricardo Gerardi](https://www.youtube.com/watch?v=TRoRluGIixs)
